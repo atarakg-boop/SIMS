@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ישראל: עיר של חיבורים — דמו</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <section class="screen active" id="screen-start">
+      <div class="ambient"></div>
+      <div class="hero-card">
+        <div class="kicker">דמו חווייתי · אקוסיסטם ישראלי וחדשנות</div>
+        <h1>ישראל: עיר של חיבורים</h1>
+        <p class="lead">חדשנות לא נוצרת במקום אחד. היא נוצרת כשצורך, יכולת, אמון ותשתית מתחילים לעבוד יחד.</p>
+        <button class="primary" data-go="screen-mission">הפעל/י את האקוסיסטם</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-mission">
+      <div class="topbar"><span>שלב 1 מתוך 5</span><button class="ghost" data-go="screen-start">התחלה</button></div>
+      <h2>בחר/י משימה</h2>
+      <p class="sub">בדמו בחרנו שלוש בעיות ישראליות. כל אחת תפתח מסלול אחר בעיר.</p>
+      <div class="mission-grid">
+        <button class="mission selected" data-mission="education">
+          <span class="icon">🎓</span>
+          <b>חינוך ופריפריה</b>
+          <small>איך מחברים תלמידים להזדמנויות טכנולוגיות?</small>
+        </button>
+        <button class="mission" data-mission="health">
+          <span class="icon">🏥</span>
+          <b>בריאות וחדשנות</b>
+          <small>איך מביאים פתרון רפואי לאנשים שצריכים אותו?</small>
+        </button>
+        <button class="mission" data-mission="society">
+          <span class="icon">🤝</span>
+          <b>חברה משותפת</b>
+          <small>איך בונים אמון סביב צורך משותף?</small>
+        </button>
+      </div>
+      <button class="primary" data-go="screen-city">כניסה לעיר</button>
+    </section>
+
+    <section class="screen" id="screen-city">
+      <div class="topbar"><span>שלב 2 מתוך 5</span><button class="ghost" data-go="screen-mission">חזרה למשימות</button></div>
+      <h2>בחר/י שני גורמים לחיבור</h2>
+      <p class="sub">לחצי על שני מקומות בעיר. המשחק יבדוק אם יש התאמה בין צורך ליכולת.</p>
+      <div class="city-wrap">
+        <svg class="city-lines" viewBox="0 0 1000 560" preserveAspectRatio="none">
+          <path class="pulse-line" d="M120,410 C260,260 390,300 500,180 S760,130 880,260" />
+          <path class="pulse-line faint" d="M170,120 C320,180 390,420 620,430 S820,390 900,120" />
+          <line id="activeLine" x1="0" y1="0" x2="0" y2="0" />
+        </svg>
+        <div class="node" data-id="school" style="--x:12%;--y:68%"><span>בית ספר בפריפריה</span></div>
+        <div class="node" data-id="startup" style="--x:50%;--y:28%"><span>סטארטאפ AI</span></div>
+        <div class="node" data-id="cityhall" style="--x:78%;--y:56%"><span>עירייה</span></div>
+        <div class="node" data-id="university" style="--x:32%;--y:18%"><span>אוניברסיטה</span></div>
+        <div class="node" data-id="community" style="--x:21%;--y:45%"><span>קהילה מקומית</span></div>
+        <div class="node" data-id="hospital" style="--x:73%;--y:22%"><span>בית חולים</span></div>
+        <div class="node" data-id="gov" style="--x:54%;--y:74%"><span>רשות ממשלתית</span></div>
+        <div class="node" data-id="vc" style="--x:88%;--y:36%"><span>קרן השקעות</span></div>
+      </div>
+      <div class="selection-panel">
+        <div><b>בחירה:</b> <span id="selectedText">בחר/י שני גורמים</span></div>
+        <button class="primary disabled" id="checkConnection">בדיקת התאמה</button>
+      </div>
+      <div class="drawer" id="nodeInfo"></div>
+    </section>
+
+    <section class="screen" id="screen-bridge">
+      <div class="topbar"><span>שלב 3 מתוך 5</span><button class="ghost" data-go="screen-city">חזרה לעיר</button></div>
+      <h2>יש התאמה, אבל החיבור עוד לא מחזיק</h2>
+      <p class="sub" id="bridgeIntro">כדי שהחיבור יעבוד, בחרי שלושה רכיבי גישור.</p>
+      <div class="connection-status">
+        <div class="status-item good">צורך ↔ יכולת</div>
+        <div class="status-item warning">אמון חסר</div>
+        <div class="status-item warning">תשתית חסרה</div>
+      </div>
+      <div class="bridge-grid" id="bridgeGrid"></div>
+      <div class="selected-bridges">נבחרו: <span id="bridgeCount">0/3</span></div>
+      <button class="primary disabled" id="runPilot">הפעלת פיילוט</button>
+    </section>
+
+    <section class="screen" id="screen-pilot">
+      <div class="topbar"><span>שלב 4 מתוך 5</span><button class="ghost" data-go="screen-bridge">חזרה לרכיבים</button></div>
+      <h2>הפיילוט פוגש את המציאות</h2>
+      <div class="pilot-stage">
+        <div class="mini-scene" id="miniScene">
+          <div class="building school"></div>
+          <div class="avatar a1"></div>
+          <div class="avatar a2"></div>
+          <div class="spark"></div>
+        </div>
+        <div class="challenge-card">
+          <div class="kicker">אתגר המשך</div>
+          <h3 id="challengeTitle">המפגש הראשון הצליח, אבל הפעילות עלולה להיעצר אחרי חודש.</h3>
+          <p id="challengeText">מה יחזק את החיבור כדי שלא יהיה אירוע חד־פעמי?</p>
+          <div class="choice-list" id="choiceList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-impact">
+      <div class="topbar"><span>שלב 5 מתוך 5</span><button class="ghost" data-go="screen-start">התחלה מחדש</button></div>
+      <h2>מפת האקוסיסטם שלך</h2>
+      <p class="sub">החיבור שיצרת הפך לפיילוט. הבחירות שלך השפיעו על סוג החדשנות שנוצרה.</p>
+      <div class="impact-layout">
+        <div class="metrics">
+          <div class="metric"><span>חדשנות</span><div><i id="mInnovation"></i></div></div>
+          <div class="metric"><span>אימפקט חברתי</span><div><i id="mImpact"></i></div></div>
+          <div class="metric"><span>אמון</span><div><i id="mTrust"></i></div></div>
+          <div class="metric"><span>המשכיות</span><div><i id="mSustain"></i></div></div>
+        </div>
+        <div class="result-card">
+          <h3 id="resultTitle">אקוסיסטם מחבר</h3>
+          <p id="resultText">הצלחת להפוך התאמה ראשונית לחיבור שמחזיק לאורך זמן.</p>
+          <blockquote id="resultQuote">חדשנות היא לא המצאה. היא חיבור שעובד.</blockquote>
+        </div>
+      </div>
+      <div class="dream-wall-input">
+        <label>הוסיפי חיבור אחד שעדיין חסר בישראל:</label>
+        <input id="dreamInput" placeholder="לדוגמה: לחבר בין בתי ספר בפריפריה למנטורים מהתעשייה" />
+        <button class="primary" id="addDream">הוספה לקיר החיבורים</button>
+      </div>
+      <div class="wall" id="wall"></div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
